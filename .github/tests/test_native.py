@@ -450,9 +450,9 @@ class NativeConfigurationTests(unittest.TestCase):
             "APPLE_DEVELOPER_ID_CERTIFICATE", "APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD",
             "KEYCHAIN_PASSWORD", "NOTARYTOOL_APPLE_ID", "NOTARYTOOL_TEAM_ID", "NOTARYTOOL_PASSWORD",
         })
-        self.assertEqual(WORKFLOW.count("name: windows-binaries"), 2)
+        self.assertEqual(WORKFLOW.count("name: download signed windows binary"), 2)
         self.assertIn("if-no-files-found: error", WORKFLOW)
-        self.assertIn("needs: [version, build-windows]", WORKFLOW)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", WORKFLOW)
         self.assertIn("-configuration Default", step("build macOS plugin (universal)"))
 
 

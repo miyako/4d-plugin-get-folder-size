@@ -198,7 +198,7 @@ class PublicationTests(unittest.TestCase):
             if self.fail == kind:
                 raise subprocess.CalledProcessError(1, ["gh", "api"])
             self.uploaded.append(asset.name)
-            result = {"id": 456, "name": asset.name, "size": asset.stat().st_size,
+            result = {"id": 456, "name": asset.name.replace(" ", "."), "size": asset.stat().st_size,
                       "state": "uploaded"}
         else:
             raise AssertionError(endpoint)
